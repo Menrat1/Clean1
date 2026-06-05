@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css?family=Inter:400,500,600,700,800&display=swap" rel="stylesheet" />
+    <link href="./css/main.css" rel="stylesheet" />
+    <title>Админ-панель — Чистый Лист</title>
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="container header-container">
+                <a href="index.html" class="logo" style="text-decoration: none;">
+                    <div class="logo-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 4H22C23.1 4 24 4.9 24 6V26C24 27.1 23.1 28 22 28H6C4.9 28 4 27.1 4 26V6C4 4.9 4.9 4 6 4Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                            <path d="M9 8H19" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M9 13H19" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M9 18H15" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M20 22L24 26" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M24 22L20 26" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="25" cy="24" r="4" stroke="white" stroke-width="2" fill="none"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Чистый <span class="logo-accent">Лист</span></span>
+                </a>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Главная</a>
+                    <a href="services.html" class="nav-link">Услуги</a>
+                    <a href="about.html" class="nav-link">О компании</a>
+                    <a href="contacts.html" class="nav-link">Контакты</a>
+                    <a href="calculator.html" class="nav-link">Калькулятор</a>
+                </nav>
+                <div class="user-info admin-header" id="userInfo">
+                    <div class="user-avatar" id="userAvatar">👑</div>
+                    <span class="user-name" id="userName"></span>
+                    <button class="logout-btn-header" onclick="logout()">Выйти</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main admin-main">
+            <div class="container">
+                <div class="admin-header-page">
+                    <h1>👑 Админ-панель</h1>
+                    <div class="admin-stats" id="adminStats">
+                        <div class="stat-card"><div class="stat-value" id="totalOrders">0</div><div class="stat-label">Всего заказов</div></div>
+                        <div class="stat-card"><div class="stat-value" id="totalRevenue">0 ₽</div><div class="stat-label">Выручка</div></div>
+                        <div class="stat-card"><div class="stat-value" id="totalUsers">0</div><div class="stat-label">Пользователей</div></div>
+                    </div>
+                </div>
+
+                <div class="admin-tabs">
+                    <button class="tab-btn active" onclick="showTab('orders')">📋 Заказы</button>
+                    <button class="tab-btn" onclick="showTab('users')">👥 Пользователи</button>
+                </div>
+
+                <div id="ordersTab" class="admin-table-container">
+                    <h3>Список заказов</h3>
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr><th>№ заказа</th><th>Клиент</th><th>Услуга</th><th>Площадь</th><th>Сумма</th><th>Статус</th><th>Отзыв</th><th>Дата</th><th>Действия</th></tr>
+                            </thead>
+                            <tbody id="ordersList"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="usersTab" class="admin-table-container" style="display: none;">
+                    <h3>Список пользователей</h3>
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr><th>ID</th><th>Имя</th><th>Email</th><th>Телефон</th><th>Дата регистрации</th><th>Действия</th></tr>
+                            </thead>
+                            <tbody id="usersList"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="toast" class="toast">
+            <div class="toast-icon">✅</div>
+            <div class="toast-content">
+                <div class="toast-title">Уведомление</div>
+                <div class="toast-message" id="toastMessage"></div>
+            </div>
+            <button class="toast-close" onclick="closeToast()">×</button>
+        </div>
+
+        <script>
+            function migrateOrders() {
+                let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+                let needSave = false;
+                orders = orders.map(order => {
+                    let updated = false;
+                    if (!order.status) {
+                        order.status = 'pending';
+                        updated = true;
+                    }
+                    if (order.review === undefined) {
+                        order.review = null;
+                        updated = true;
+                    }
+                    if (updated) needSave = true;
+                    return order;
+                });
+                if (needSave) {
+                    localStorage.setItem('orders', JSON.stringify(orders));
+                }
+                return orders;
+            }
+            
+            function getUsers() { return JSON.parse(localStorage.getItem('users') || '[]'); }
+            function saveUsers(users) { localStorage.setItem('users', JSON.stringify(users)); }
+            function getOrders() { return migrateOrders(); }
+            function saveOrders(orders) { localStorage.setItem('orders', JSON.stringify(orders)); }
+            function getCurrentUser() { const userJson = sessionStorage.getItem('currentUser'); return userJson ? JSON.parse(userJson) : null; }
+
+            function checkAdminAccess() {
+                const user = getCurrentUser();
+                if (!user || user.email !== 'admin@clean.ru') {
+                    showToast('Доступ запрещён. Только для администратора.', 'Ошибка доступа');
+                    setTimeout(() => { window.location.href = 'index.html'; }, 1500);
+                    return false;
+                }
+                return true;
+            }
+
+            function showToast(message, title = 'Уведомление') {
+                const toast = document.getElementById('toast');
+                document.querySelector('.toast-title').textContent = title;
+                document.getElementById('toastMessage').textContent = message;
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 3000);
+            }
+            function closeToast() { document.getElementById('toast').classList.remove('show'); }
+
+            function logout() {
+                sessionStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }
+
+            function updateAdminUI() {
+                const user = getCurrentUser();
+                if (user) {
+                    document.getElementById('userName').textContent = user.name;
+                    document.getElementById('userAvatar').textContent = user.name ? user.name.charAt(0).toUpperCase() : '👑';
+                }
+            }
+
+            function loadStats() {
+                const orders = getOrders();
+                const users = getUsers();
+                const totalOrders = orders.length;
+                const totalRevenue = orders.reduce((sum, order) => sum + order.totalPrice, 0);
+                document.getElementById('totalOrders').textContent = totalOrders;
+                document.getElementById('totalRevenue').textContent = totalRevenue.toLocaleString('ru-RU') + ' ₽';
+                document.getElementById('totalUsers').textContent = users.length;
+            }
+
+            function getStatusIcon(status) {
+                switch(status) {
+                    case 'pending': return '🟡 На рассмотрении';
+                    case 'approved': return '🟢 Одобрен';
+                    case 'completed': return '✅ Выполнен';
+                    case 'cancelled': return '🔴 Отменён';
+                    default: return '🟡 На рассмотрении';
+                }
+            }
+
+            function changeStatus(orderId, newStatus) {
+                let orders = getOrders();
+                const orderIndex = orders.findIndex(o => o.id === orderId);
+                if (orderIndex !== -1) {
+                    orders[orderIndex].status = newStatus;
+                    saveOrders(orders);
+                    loadOrders();
+                    loadStats();
+                    showToast(`Статус заказа ${orderId} изменён на ${getStatusIcon(newStatus)}`, 'Статус обновлён');
+                }
+            }
+
+            function deleteReview(orderId) {
+                if (confirm('Удалить отзыв к этому заказу?')) {
+                    let orders = getOrders();
+                    const orderIndex = orders.findIndex(o => o.id === orderId);
+                    if (orderIndex !== -1 && orders[orderIndex].review) {
+                        orders[orderIndex].review = null;
+                        saveOrders(orders);
+                        loadOrders();
+                        showToast('Отзыв удалён', 'Успех');
+                    }
+                }
+            }
+
+            function loadOrders() {
+                const orders = getOrders();
+                const tbody = document.getElementById('ordersList');
+                tbody.innerHTML = '';
+                if (orders.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center">Нет заказов</td></tr>';
+                    return;
+                }
+                orders.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)).forEach(order => {
+                    let reviewHtml = '';
+                    if (order.review) {
+                        const stars = '★'.repeat(order.review.rating) + '☆'.repeat(5 - order.review.rating);
+                        reviewHtml = `
+                            <div class="admin-review">
+                                <div class="admin-review-stars">${stars}</div>
+                                <div class="admin-review-text">"${escapeHtml(order.review.text.substring(0, 50))}${order.review.text.length > 50 ? '...' : ''}"</div>
+                                <button class="delete-review-btn" onclick="deleteReview('${order.id}')">🗑️ Удалить отзыв</button>
+                            </div>
+                        `;
+                    } else {
+                        reviewHtml = '<span style="color:#999;">Нет отзыва</span>';
+                    }
+                    
+                    const statusSelect = `
+                        <select class="status-select" onchange="changeStatus('${order.id}', this.value)">
+                            <option value="pending" ${order.status === 'pending' ? 'selected' : ''}>🟡 На рассмотрении</option>
+                            <option value="approved" ${order.status === 'approved' ? 'selected' : ''}>🟢 Одобрен</option>
+                            <option value="completed" ${order.status === 'completed' ? 'selected' : ''}>✅ Выполнен</option>
+                            <option value="cancelled" ${order.status === 'cancelled' ? 'selected' : ''}>🔴 Отменён</option>
+                        </select>
+                    `;
+                    
+                    const row = tbody.insertRow();
+                    row.innerHTML = `
+                        <td>${order.id}</td>
+                        <td>${order.userName}<br><small>${order.userEmail}</small></td>
+                        <td>${order.cleaningName} уборка ${order.roomName}${order.extras && order.extras.length ? '<br><small>+' + order.extras.join(', ') + '</small>' : ''}</td>
+                        <td>${order.area} м²</td>
+                        <td><strong>${order.totalPrice.toLocaleString('ru-RU')} ₽</strong></td>
+                        <td>${statusSelect}</td>
+                        <td>${reviewHtml}</td>
+                        <td>${new Date(order.createdAt).toLocaleString('ru-RU')}</td>
+                        <td><button class="delete-btn" onclick="deleteOrder('${order.id}')">🗑️ Удалить заказ</button></td>
+                    `;
+                });
+            }
+            
+            function escapeHtml(text) {
+                if (!text) return '';
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            function loadUsers() {
+                const users = getUsers();
+                const tbody = document.getElementById('usersList');
+                tbody.innerHTML = '';
+                let hasUsers = false;
+                users.forEach(user => {
+                    if (user.email === 'admin@clean.ru') return;
+                    hasUsers = true;
+                    const row = tbody.insertRow();
+                    row.innerHTML = `
+                        <td>${user.id}</td>
+                        <td>${user.name}</td>
+                        <td>${user.email}</td>
+                        <td>${user.phone}</td>
+                        <td>${new Date(user.createdAt).toLocaleDateString('ru-RU')}</td>
+                        <td><button class="delete-btn" onclick="deleteUser('${user.id}')">🗑️ Удалить</button></td>
+                    `;
+                });
+                if (!hasUsers) tbody.innerHTML = '<tr><td colspan="6" style="text-align:center">Нет пользователей</td></tr>';
+            }
+
+            function deleteOrder(orderId) {
+                if (confirm('Удалить этот заказ?')) {
+                    let orders = getOrders();
+                    orders = orders.filter(o => o.id !== orderId);
+                    saveOrders(orders);
+                    loadOrders();
+                    loadStats();
+                    showToast('Заказ удалён', 'Успех');
+                }
+            }
+
+            function deleteUser(userId) {
+                if (confirm('Удалить пользователя? Все его заказы также будут удалены.')) {
+                    let users = getUsers();
+                    let orders = getOrders();
+                    orders = orders.filter(o => o.userId !== userId);
+                    users = users.filter(u => u.id !== userId);
+                    saveUsers(users);
+                    saveOrders(orders);
+                    loadUsers();
+                    loadOrders();
+                    loadStats();
+                    showToast('Пользователь и его заказы удалены', 'Успех');
+                }
+            }
+
+            function showTab(tab) {
+                document.getElementById('ordersTab').style.display = tab === 'orders' ? 'block' : 'none';
+                document.getElementById('usersTab').style.display = tab === 'users' ? 'block' : 'none';
+                const btns = document.querySelectorAll('.tab-btn');
+                btns.forEach(btn => btn.classList.remove('active'));
+                if (tab === 'orders') btns[0].classList.add('active');
+                else btns[1].classList.add('active');
+            }
+
+            if (!checkAdminAccess()) throw new Error('Access denied');
+            updateAdminUI();
+            loadStats();
+            loadOrders();
+            loadUsers();
+        </script>
+    </body>
+</html>

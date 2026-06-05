@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css?family=Inter:400,500,600,700,800&display=swap" rel="stylesheet">
+    <link href="./css/main.css" rel="stylesheet">
+    <title>Мои заказы — Чистый Лист</title>
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="container header-container">
+                <a href="index.html" class="logo" style="text-decoration: none;">
+                    <div class="logo-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 4H22C23.1 4 24 4.9 24 6V26C24 27.1 23.1 28 22 28H6C4.9 28 4 27.1 4 26V6C4 4.9 4.9 4 6 4Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                            <path d="M9 8H19" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M9 13H19" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M9 18H15" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M20 22L24 26" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M24 22L20 26" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="25" cy="24" r="4" stroke="white" stroke-width="2" fill="none"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Чистый <span class="logo-accent">Лист</span></span>
+                </a>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Главная</a>
+                    <a href="services.html" class="nav-link">Услуги</a>
+                    <a href="about.html" class="nav-link">О компании</a>
+                    <a href="contacts.html" class="nav-link">Контакты</a>
+                    <a href="calculator.html" class="nav-link">Калькулятор</a>
+                </nav>
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar" id="userAvatar">👤</div>
+                    <span class="user-name" id="userName"></span>
+                    <div class="user-dropdown">
+                        <a href="profile.html" id="profileLink">📋 Мои заказы</a>
+                        <button onclick="logout()">🚪 Выйти</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main profile-main">
+            <div class="container">
+                <div class="profile-header">
+                    <h1>Мои заказы</h1>
+                    <p>История ваших заказов</p>
+                </div>
+                <div class="profile-orders">
+                    <div class="orders-list" id="ordersList"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h4>Чистый Лист</h4>
+                        <p>Профессиональный клининг<br>с 2015 года</p>
+                        <div class="social-links">
+                            <a href="#" aria-label="Facebook">📘</a>
+                            <a href="#" aria-label="Instagram">📷</a>
+                            <a href="#" aria-label="Telegram">💬</a>
+                            <a href="#" aria-label="WhatsApp">📱</a>
+                        </div>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Услуги</h4>
+                        <ul>
+                            <li><a href="calculator.html?cleaning=standard">Поддерживающая уборка</a></li>
+                            <li><a href="calculator.html?cleaning=deep">Генеральная уборка</a></li>
+                            <li><a href="calculator.html?cleaning=after_renovation">Уборка после ремонта</a></li>
+                            <li><a href="services.html">Все услуги</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>О компании</h4>
+                        <ul>
+                            <li><a href="about.html">О нас</a></li>
+                            <li><a href="#">Вакансии</a></li>
+                            <li><a href="#">Отзывы</a></li>
+                            <li><a href="#">Блог</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Контакты</h4>
+                        <ul class="contacts-list">
+                            <li>📞 <a href="tel:+78001234567">8 (800) 123-45-67</a></li>
+                            <li>📧 <a href="mailto:info@chistylist.ru">info@chistylist.ru</a></li>
+                            <li>📍 г. Москва, ул. Чистая, д. 1</li>
+                            <li>⏰ Ежедневно 08:00 - 22:00</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© 2025 Чистый Лист. Все права защищены.</p>
+                    <div class="footer-links">
+                        <a href="#">Политика конфиденциальности</a>
+                        <a href="#">Пользовательское соглашение</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Модальное окно для отзыва -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeReviewModal()">&times;</span>
+            <h2>Оставить отзыв</h2>
+            <form id="reviewForm" onsubmit="return saveReview(event)">
+                <div class="form-group">
+                    <label>Оценка</label>
+                    <div class="rating-stars" id="ratingStars">
+                        <span data-rating="1">★</span>
+                        <span data-rating="2">★</span>
+                        <span data-rating="3">★</span>
+                        <span data-rating="4">★</span>
+                        <span data-rating="5">★</span>
+                    </div>
+                    <input type="hidden" id="reviewRating" value="5">
+                </div>
+                <div class="form-group">
+                    <label>Ваш отзыв (мин. 10 символов)</label>
+                    <textarea id="reviewText" rows="4" required minlength="10" placeholder="Поделитесь впечатлениями о качестве уборки..."></textarea>
+                </div>
+                <input type="hidden" id="reviewOrderId" value="">
+                <button type="submit" class="submit-btn">Отправить отзыв</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">
+        <div class="toast-icon">✅</div>
+        <div class="toast-content">
+            <div class="toast-title">Уведомление</div>
+            <div class="toast-message" id="toastMessage"></div>
+        </div>
+        <button class="toast-close" onclick="closeToast()">×</button>
+    </div>
+
+    <script>
+        // Функция для миграции старых заказов
+        function migrateOrders() {
+            let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            let needSave = false;
+            orders = orders.map(order => {
+                let updated = false;
+                if (!order.status) {
+                    order.status = 'pending';
+                    updated = true;
+                }
+                if (order.review === undefined) {
+                    order.review = null;
+                    updated = true;
+                }
+                if (updated) needSave = true;
+                return order;
+            });
+            if (needSave) {
+                localStorage.setItem('orders', JSON.stringify(orders));
+            }
+            return orders;
+        }
+        
+        function getOrders() { return migrateOrders(); }
+        function saveOrders(orders) { localStorage.setItem('orders', JSON.stringify(orders)); }
+        function getCurrentUser() { const userJson = sessionStorage.getItem('currentUser'); return userJson ? JSON.parse(userJson) : null; }
+
+        function showToast(message, title = 'Уведомление') {
+            const toast = document.getElementById('toast');
+            document.querySelector('.toast-title').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+        function closeToast() { document.getElementById('toast').classList.remove('show'); }
+
+        function logout() { 
+            sessionStorage.removeItem('currentUser'); 
+            window.location.href = 'index.html'; 
+        }
+
+        function updateUserUI() {
+            const user = getCurrentUser();
+            if (user) {
+                document.getElementById('userName').textContent = user.name;
+                document.getElementById('userAvatar').textContent = user.name ? user.name.charAt(0).toUpperCase() : '👤';
+                const profileLink = document.getElementById('profileLink');
+                if (profileLink) {
+                    if (user.email === 'admin@clean.ru') {
+                        profileLink.innerHTML = '👑 Панель администратора';
+                        profileLink.href = 'admin.html';
+                    } else {
+                        profileLink.innerHTML = '📋 Мои заказы';
+                        profileLink.href = 'profile.html';
+                    }
+                }
+            }
+        }
+
+        function checkAuth() {
+            const user = getCurrentUser();
+            if (!user) { 
+                showToast('Пожалуйста, войдите в аккаунт', 'Требуется авторизация');
+                setTimeout(() => { window.location.href = 'index.html'; }, 1500);
+                return null; 
+            }
+            if (user.email === 'admin@clean.ru') { 
+                window.location.href = 'admin.html'; 
+                return null; 
+            }
+            return user;
+        }
+
+        function getStatusIcon(status) {
+            switch(status) {
+                case 'pending': return '🟡 На рассмотрении';
+                case 'approved': return '🟢 Одобрен';
+                case 'completed': return '✅ Выполнен';
+                case 'cancelled': return '🔴 Отменён';
+                default: return '🟡 На рассмотрении';
+            }
+        }
+
+        function openReviewModal(orderId, currentRating, currentText) {
+            document.getElementById('reviewOrderId').value = orderId;
+            if (currentRating) {
+                document.getElementById('reviewRating').value = currentRating;
+                highlightStars(currentRating);
+            } else {
+                document.getElementById('reviewRating').value = 5;
+                highlightStars(5);
+            }
+            if (currentText) {
+                document.getElementById('reviewText').value = currentText;
+            } else {
+                document.getElementById('reviewText').value = '';
+            }
+            document.getElementById('reviewModal').style.display = 'flex';
+        }
+
+        function closeReviewModal() {
+            document.getElementById('reviewModal').style.display = 'none';
+        }
+
+        function highlightStars(rating) {
+            const stars = document.querySelectorAll('#ratingStars span');
+            stars.forEach(star => {
+                const starRating = parseInt(star.dataset.rating);
+                if (starRating <= rating) {
+                    star.style.color = '#FFD700';
+                    star.style.textShadow = '0 0 2px #b8860b';
+                } else {
+                    star.style.color = '#ddd';
+                    star.style.textShadow = 'none';
+                }
+            });
+        }
+
+        function saveReview(event) {
+            event.preventDefault();
+            const orderId = document.getElementById('reviewOrderId').value;
+            const rating = parseInt(document.getElementById('reviewRating').value);
+            const text = document.getElementById('reviewText').value.trim();
+            
+            if (text.length < 10) {
+                showToast('Отзыв должен содержать минимум 10 символов', 'Ошибка');
+                return false;
+            }
+            
+            const orders = getOrders();
+            const orderIndex = orders.findIndex(o => o.id === orderId);
+            if (orderIndex !== -1) {
+                orders[orderIndex].review = {
+                    text: text,
+                    rating: rating,
+                    date: new Date().toISOString()
+                };
+                saveOrders(orders);
+                showToast('Спасибо за ваш отзыв!', 'Отзыв сохранён');
+                closeReviewModal();
+                loadUserOrders();
+            }
+            return false;
+        }
+
+        function loadUserOrders() {
+            const user = getCurrentUser();
+            if (!user) return;
+            const orders = getOrders();
+            const userOrders = orders.filter(o => o.userId === user.id);
+            const container = document.getElementById('ordersList');
+            
+            console.log('Заказы пользователя:', userOrders); // Для отладки
+            
+            if (userOrders.length === 0) {
+                container.innerHTML = '<div class="empty-orders"><div class="empty-icon">📭</div><h3>У вас пока нет заказов</h3><p>Перейдите в <a href="calculator.html">калькулятор</a>, чтобы рассчитать стоимость уборки и оформить заказ</p></div>';
+                return;
+            }
+            
+            container.innerHTML = userOrders.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)).map(order => {
+                const statusIcon = getStatusIcon(order.status);
+                const hasReview = order.review !== null;
+                const canReview = (order.status === 'approved' || order.status === 'completed') && !hasReview;
+                
+                let reviewHtml = '';
+                if (hasReview) {
+                    const stars = '★'.repeat(order.review.rating) + '☆'.repeat(5 - order.review.rating);
+                    reviewHtml = `
+                        <div class="order-review">
+                            <div class="review-header">📝 Ваш отзыв:</div>
+                            <div class="review-stars-display">${stars}</div>
+                            <div class="review-text-display">"${escapeHtml(order.review.text)}"</div>
+                            <div class="review-date">${new Date(order.review.date).toLocaleDateString('ru-RU')}</div>
+                        </div>
+                    `;
+                } else if (canReview) {
+                    reviewHtml = `
+                        <div class="order-review-empty">
+                            <button class="review-btn" onclick="openReviewModal('${order.id}', null, null)">✍️ Оставить отзыв</button>
+                        </div>
+                    `;
+                }
+                
+                return `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span class="order-id">Заказ №${order.id}</span>
+                            <span class="order-date">${new Date(order.createdAt).toLocaleString('ru-RU')}</span>
+                        </div>
+                        <div class="order-status ${order.status}">${statusIcon}</div>
+                        <div class="order-details">
+                            <div class="order-service">🧹 ${order.cleaningName} уборка ${order.roomName}</div>
+                            <div class="order-area">📐 ${order.area} м²</div>
+                        </div>
+                        ${order.extras && order.extras.length ? `<div class="order-extras">✨ Доп. услуги: ${order.extras.join(', ')}</div>` : ''}
+                        <div class="order-total">💰 Итого: <strong>${order.totalPrice.toLocaleString('ru-RU')} ₽</strong></div>
+                        ${reviewHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Инициализация звёзд
+        document.addEventListener('DOMContentLoaded', function() {
+            const stars = document.querySelectorAll('#ratingStars span');
+            stars.forEach(star => {
+                star.addEventListener('click', function() {
+                    const rating = parseInt(this.dataset.rating);
+                    document.getElementById('reviewRating').value = rating;
+                    highlightStars(rating);
+                });
+                star.addEventListener('mouseenter', function() {
+                    const rating = parseInt(this.dataset.rating);
+                    highlightStars(rating);
+                });
+                star.addEventListener('mouseleave', function() {
+                    const currentRating = parseInt(document.getElementById('reviewRating').value);
+                    highlightStars(currentRating);
+                });
+            });
+        });
+
+        const user = checkAuth();
+        if (user) {
+            updateUserUI();
+            loadUserOrders();
+        }
+        
+        window.onclick = function(event) {
+            const modal = document.getElementById('reviewModal');
+            if (event.target === modal) closeReviewModal();
+        }
+    </script>
+</body>
+</html>

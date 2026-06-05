@@ -1,0 +1,326 @@
+/* ========== СТРАНИЦА "О КОМПАНИИ" (полностью как в compani.html) ========== */
+
+/* Фон страницы - такой же как в main.css */
+.about-page {
+    background: linear-gradient(135deg, #f5f5f5 0%, #eeeeee 100%);
+}
+
+/* Hero секция */
+.about-page .about-hero {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.about-page .about-hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #1a1a1a, #2e7d32);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 16px;
+}
+
+.about-page .about-hero p {
+    font-size: 18px;
+    color: #666;
+}
+
+/* Статистика */
+.about-page .about-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 60px;
+}
+
+.about-page .about-stats .stat-card {
+    background: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.about-page .about-stats .stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.about-page .about-stats .stat-number {
+    font-size: 36px;
+    font-weight: 800;
+    color: #2e7d32;
+}
+
+.about-page .about-stats .stat-label {
+    font-size: 14px;
+    color: #666;
+    margin-top: 8px;
+}
+
+/* Секции */
+.about-page .about-section {
+    margin-bottom: 60px;
+}
+
+.about-page .section-title {
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 16px;
+    color: #1a1a1a;
+}
+
+.about-page .section-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+/* Миссия и ценности */
+.about-page .mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.about-page .mission-text p {
+    color: #555;
+    line-height: 1.6;
+}
+
+.about-page .values-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.about-page .value-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.about-page .value-icon {
+    font-size: 28px;
+}
+
+.about-page .value-item strong {
+    font-size: 16px;
+    color: #1a1a1a;
+}
+
+.about-page .value-item p {
+    font-size: 13px;
+    color: #777;
+    margin-top: 4px;
+}
+
+/* Команда */
+.about-page .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.about-page .team-card {
+    background: white;
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: 24px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.about-page .team-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.about-page .team-photo {
+    font-size: 60px;
+    margin-bottom: 16px;
+}
+
+.about-page .team-card h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.about-page .team-card p {
+    color: #2e7d32;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.about-page .team-experience {
+    font-size: 12px;
+    color: #888;
+}
+
+/* Сертификаты */
+.about-page .certificates-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.about-page .cert-card {
+    background: white;
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: 20px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.about-page .cert-card:hover {
+    transform: translateY(-5px);
+}
+
+.about-page .cert-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.about-page .cert-card h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.about-page .cert-card p {
+    font-size: 12px;
+    color: #888;
+}
+
+/* Почему выбирают нас */
+.about-page .why-section {
+    background: linear-gradient(135deg, #f5f5f5 0%, #eeeeee 100%);
+    border-radius: 32px;
+    padding: 48px;
+}
+
+.about-page .why-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 40px;
+}
+
+.about-page .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+}
+
+.about-page .why-item {
+    text-align: center;
+    padding: 20px;
+}
+
+.about-page .why-icon {
+    font-size: 40px;
+    margin-bottom: 16px;
+}
+
+.about-page .why-item h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+}
+
+.about-page .why-item p {
+    font-size: 14px;
+    color: #666666;
+}
+
+/* Хлебные крошки */
+.about-page .breadcrumbs {
+    padding: 20px 0 10px;
+    font-size: 14px;
+    color: #888888;
+}
+
+.about-page .breadcrumbs a {
+    color: #2e7d32;
+    text-decoration: none;
+}
+
+.about-page .breadcrumbs a:hover {
+    text-decoration: underline;
+}
+
+.about-page .breadcrumbs span {
+    margin: 0 8px;
+}
+
+.about-page .breadcrumbs .current {
+    color: #666666;
+}
+
+/* ========== АДАПТИВНОСТЬ ========== */
+@media (max-width: 1024px) {
+    .about-page .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .about-page .certificates-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .about-page .about-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .about-page .mission-grid {
+        grid-template-columns: 1fr;
+    }
+    .about-page .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .about-page .about-hero h1 {
+        font-size: 32px;
+    }
+    .about-page .team-grid {
+        grid-template-columns: 1fr;
+    }
+    .about-page .certificates-grid {
+        grid-template-columns: 1fr;
+    }
+    .about-page .about-stats {
+        grid-template-columns: 1fr;
+    }
+    .about-page .why-grid {
+        grid-template-columns: 1fr;
+    }
+    .about-page .mission-grid {
+        padding: 24px;
+    }
+    .about-page .why-section {
+        padding: 32px 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .about-page .about-hero h1 {
+        font-size: 28px;
+    }
+    .about-page .about-hero p {
+        font-size: 16px;
+    }
+    .about-page .section-title {
+        font-size: 24px;
+    }
+    .about-page .why-title {
+        font-size: 24px;
+    }
+}
